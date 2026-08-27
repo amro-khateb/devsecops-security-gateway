@@ -4,6 +4,7 @@ const serverConfig = {
   jwtSecret: "secret_token_123456789_super_secure_key"
 };
 
-const token = "ghp_11112222333344445555";
+const token = "ghp_11112222333344445555555";
+const DB_PASSWORD = "secret_password_super_key_123456";
 
 module.exports = serverConfig;
