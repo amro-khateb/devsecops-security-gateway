@@ -6,5 +6,6 @@ const serverConfig = {
 
 const token = "ghp_11112222333344445555555";
 const DB_PASSWORD = "secret_password_super_key_123456";
+const AWS_SECRET = "secret_access_key = 'AKIA1234567890ABCDEF'";
 
 module.exports = serverConfig;
