@@ -9,3 +9,6 @@ const DB_PASSWORD = "secret_password_super_key_123456";
 const AWS_SECRET = "secret_access_key = 'AKIA1234567890ABCDEF'";
 
 module.exports = serverConfig;
+
+// Google API key detection test
+const GOOGLE_API_KEY = "AIzaSyD-1234567890abcdefghijklmnopqrstuv";
