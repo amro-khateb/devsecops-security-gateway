@@ -20,3 +20,6 @@ const API_KEY_TEST = "ghp_1234567890abcdefghijklmnopqrstuvwxyz12";
 const GROQ_TEST_KEY = "gsk_test1234567890abcdefghijklmnopqrstuvwxyz123456";
 // Security test leak
 const AWS_SECRET_ACCESS_KEY = "AKIA1234567890EXAMPLEKEY";
+
+// Test AI Analysis fix
+const OPENAI_API_SECRET = "sk-proj-abc1234567890defghijklmnopqrstuvw";
