@@ -12,3 +12,6 @@ module.exports = serverConfig;
 
 // Google API key detection test
 const GOOGLE_API_KEY = "AIzaSyD-1234567890abcdefghijklmnopqrstuv";
+
+// Test AI Remediation Analysis
+const STRIPE_SECRET = "sk_live_51Abcdefghijklmnopqrstuvwxyz1234567890SecretKey";
