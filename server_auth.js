@@ -23,3 +23,6 @@ const AWS_SECRET_ACCESS_KEY = "AKIA1234567890EXAMPLEKEY";
 
 // Test AI Analysis fix
 const OPENAI_API_SECRET = "sk-proj-abc1234567890defghijklmnopqrstuvw";
+
+// Test Secret Leak Detection
+const GITHUB_TOKEN = "ghp_AbCdEfGhIjKlMnOpQrStUvWxYz1234567890";
