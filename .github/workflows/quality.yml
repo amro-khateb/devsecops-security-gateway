@@ -1,4 +1,4 @@
-name: Code Quality Check
+name: Code Quality & Unit Tests
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  lint:
+  lint-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -21,3 +21,6 @@ jobs:
 
     - name: Run ESLint Quality Check
       run: npx --yes eslint@8 .
+
+    - name: Run Unit Tests with Jest
+      run: npx --yes jest auth_utils.test.js
