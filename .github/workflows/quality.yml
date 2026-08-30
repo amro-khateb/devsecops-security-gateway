@@ -23,4 +23,4 @@ jobs:
       run: npx --yes eslint@8 .
 
     - name: Run Unit Tests with Jest
-      run: npx --yes jest auth_utils.test.js
+      run: npx --yes jest
