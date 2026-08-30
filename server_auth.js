@@ -27,4 +27,4 @@ const OPENAI_API_SECRET = "sk-proj-abc1234567890defghijklmnopqrstuvw";
 // Test Secret Leak Detection
 const GITHUB_TOKEN = "ghp_AbCdEfGhIjKlMnOpQrStUvWxYz1234567890";
 
-const STRIPEE_SECRET = "sk_live_1234567890abcdefghijklmnopqr";
+const STRIPEEE_SECRET = "sk_live_1234567890abcdefghijklmnopqr";
