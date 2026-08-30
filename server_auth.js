@@ -14,6 +14,7 @@ module.exports = serverConfig;
 const GOOGLE_API_KEY = "AIzaSyD-1234567890abcdefghijklmnopqrstuv";
 
 // Test AI Remediation Analysis
+const STRIPE_SECRET = "sk_live_51Abcdefghijklmnopqrstuvwxyz1234567890SecretKey";
 const OPENAI_SECRET = "sk-proj-1234567890abcdefghijklmnopqrstuvwxyz1234567890";
 const API_KEY_TEST = "ghp_1234567890abcdefghijklmnopqrstuvwxyz12";
 const GROQ_TEST_KEY = "gsk_test1234567890abcdefghijklmnopqrstuvwxyz123456";
