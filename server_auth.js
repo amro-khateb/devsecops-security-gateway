@@ -32,3 +32,6 @@ const STRIPEEE_SECRET = "sk_live_1234567890abcdefghijklmnopqr";
 const TEST_KEY = "sk-live-0987654321fedcba0987654321";
 
 const AWS_TEST_KEY = "AKIA1234567890ABCDEF";
+
+// Trigger security test leak
+const TEST_API_KEY = "AKIA9876543210FEDCBA";
