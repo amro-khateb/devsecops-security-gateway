@@ -30,3 +30,5 @@ const GITHUB_TOKEN = "ghp_AbCdEfGhIjKlMnOpQrStUvWxYz1234567890";
 const STRIPEEE_SECRET = "sk_live_1234567890abcdefghijklmnopqr";
 
 const TEST_KEY = "sk-live-0987654321fedcba0987654321";
+
+const DBB_PASSWORD = "SuperSecretPassword123!";
