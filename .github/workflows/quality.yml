@@ -1,4 +1,4 @@
-name: Code Quality & Unit Tests
+name: Code Quality & Security Tests
 
 on:
   push:
@@ -19,8 +19,14 @@ jobs:
       with:
         node-version: '20'
 
+    - name: Install dependencies
+      run: npm ci
+
     - name: Run ESLint Quality Check
-      run: npx --yes eslint@8 .
+      run: npx eslint .
 
     - name: Run Unit Tests with Jest
-      run: npx --yes jest
+      run: npx jest
+
+    - name: Run Security Audit
+      run: npm audit --audit-level=high
