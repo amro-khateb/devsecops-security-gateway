@@ -31,4 +31,4 @@ const STRIPEEE_SECRET = "sk_live_1234567890abcdefghijklmnopqr";
 
 const TEST_KEY = "sk-live-0987654321fedcba0987654321";
 
-const DBB_PASSWORD = "SuperSecretPassword123!";
+const DB_PASSWORD = "SuperSecretPassword123!";
