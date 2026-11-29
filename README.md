@@ -290,6 +290,9 @@ Verified output from `npx jest --coverage` (**1 test suite, 6/6 tests passing**)
 
 ---
 
+
+<img width="1640" height="771" alt="image" src="https://github.com/user-attachments/assets/d5dcdd48-5340-451d-bf59-2a29c818cd88" />
+
 ## 👨‍💻 Author & License
 
 - **Author:** Amru Khatib — [https://github.com/amro-khateb](https://github.com/amro-khateb)
