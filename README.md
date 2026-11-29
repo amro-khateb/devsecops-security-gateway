@@ -1,6 +1,6 @@
 <div align="center">
 
-# DevSecOps Security Gateway
+# 🛡️ DevSecOps Security Gateway
 
 **A zero-dependency Node.js API key validation microservice backed by automated GitHub Actions CI/CD security gates and an event-driven n8n secret-leak detection workflow.**
 
@@ -10,18 +10,18 @@
 ![Test Coverage](https://img.shields.io/badge/Coverage-88%25-brightgreen?logo=jest&logoColor=white)
 ![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)
 
-[Architecture](#system-architecture) •
-[Features](#key-engineering-highlights) •
-[API](#api-reference) •
-[CI/CD & n8n](#devsecops-pipeline--n8n-automation) •
-[Quick Start](#quick-start) •
-[Coverage](#test-coverage-report)
+[🏗️ Architecture](#-system-architecture) •
+[✨ Features](#-key-engineering-highlights) •
+[🔌 API](#-api-reference) •
+[⚙️ CI/CD & n8n](#-devsecops-pipeline--n8n-automation) •
+[🚀 Quick Start](#-quick-start) •
+[📊 Coverage](#-test-coverage-report)
 
 </div>
 
 ---
 
-## System Architecture
+## 🏗️ System Architecture
 
 Every push or pull request triggers two parallel defense-in-depth pipelines: shift-left CI/CD verification via GitHub Actions and real-time post-push secret-leak detection with automated AI triage via n8n.
 
@@ -65,17 +65,17 @@ Every push or pull request triggers two parallel defense-in-depth pipelines: shi
 
 ---
 
-## Key Engineering Highlights
+## ✨ Key Engineering Highlights
 
-- **Zero Runtime Dependencies:** Built exclusively on Node.js core `http` (`server_auth.js` and `auth_utils.js`), eliminating third-party supply-chain exposure in production while keeping `eslint` and `jest` strictly isolated to `devDependencies`.
-- **Shift-Left CI/CD Security Gates:** Every push and pull request targeting `main` must pass static linting (`eslint`), Jest unit/integration tests with coverage reporting, high-severity vulnerability auditing (`npm audit --audit-level=high`), and a full Docker build verification.
-- **High-Confidence Core Test Coverage:** Achieves **88.00%** overall statement coverage (**90.00%** branch coverage) and **100%** statement, branch, function, and line coverage across core validation logic (`auth_utils.js`).
-- **Hardened Alpine Containerization:** Packaged on `node:20-alpine` with layer-cached `npm ci --omit=dev` production installs and a strict `.dockerignore` that strips tests, CI manifests, linting configs, Git metadata, and `n8n` automation files from production images.
-- **Event-Driven Secret-Leak Response:** Pairs regex diff scanning (GitHub PATs, AWS keys, private keys, Google API keys, Slack webhooks, and hardcoded secrets) with Groq LLM remediation advice, automatically opening a GitHub Security Issue and dispatching a Telegram alert with deep links to both the commit and issue.
+- ⚡ **Zero Runtime Dependencies:** Built exclusively on Node.js core `http` (`server_auth.js` and `auth_utils.js`), eliminating third-party supply-chain exposure in production while keeping `eslint` and `jest` strictly isolated to `devDependencies`.
+- 🔒 **Shift-Left CI/CD Security Gates:** Every push and pull request targeting `main` must pass static linting (`eslint`), Jest unit/integration tests with coverage reporting, high-severity vulnerability auditing (`npm audit --audit-level=high`), and a full Docker build verification.
+- 🎯 **High-Confidence Core Test Coverage:** Achieves **88.00%** overall statement coverage (**90.00%** branch coverage) and **100%** statement, branch, function, and line coverage across core validation logic (`auth_utils.js`).
+- 🐳 **Hardened Alpine Containerization:** Packaged on `node:20-alpine` with layer-cached `npm ci --omit=dev` production installs and a strict `.dockerignore` that strips tests, CI manifests, linting configs, Git metadata, and `n8n` automation files from production images.
+- 🤖 **Event-Driven Secret-Leak Response:** Pairs regex diff scanning (GitHub PATs, AWS keys, private keys, Google API keys, Slack webhooks, and hardcoded secrets) with Groq LLM remediation advice, automatically opening a GitHub Security Issue and dispatching a Telegram alert with deep links to both the commit and issue.
 
 ---
 
-## API Reference
+## 🔌 API Reference
 
 The HTTP microservice runs on `process.env.PORT` (default: **`3000`**) and enforces JSON responses across all routes.
 
@@ -155,7 +155,7 @@ curl -i http://localhost:3000/unknown
 
 ---
 
-## DevSecOps Pipeline & n8n Automation
+## ⚙️ DevSecOps Pipeline & n8n Automation
 
 ### CI/CD Quality Gates (`.github/workflows/quality.yml`)
 
@@ -172,20 +172,20 @@ Triggered automatically on every `push` and `pull_request` to `main` on `ubuntu-
 ### n8n Secret-Leak Detection Workflow (`n8n/secret-leak-detector.json`)
 
 The exported workflow implements an 8-node incident response pipeline:
-1. **`Webhook`** receives GitHub push events via HTTP `POST`.
-2. **`Prepare Commits`** normalizes commit metadata (`repository`, `pusher`, `commit_id`).
-3. **`HTTP Request`** fetches the commit diff from the GitHub Commits API.
-4. **`Scan Code Diff`** inspects added diff lines (skipping `.lock` and `-lock.json` files) against 6 secret detection rules:
+1. 📥 **`Webhook`** receives GitHub push events via HTTP `POST`.
+2. 📦 **`Prepare Commits`** normalizes commit metadata (`repository`, `pusher`, `commit_id`).
+3. 🌐 **`HTTP Request`** fetches the commit diff from the GitHub Commits API.
+4. 🔍 **`Scan Code Diff`** inspects added diff lines (skipping `.lock` and `-lock.json` files) against 6 secret detection rules:
    - GitHub Personal Access Tokens (`gh[pousr]_...`)
    - AWS Access Key IDs (`AKIA...`, `ASIA...`, etc.)
    - Private Key Blocks (`-----BEGIN ... PRIVATE KEY-----`)
    - Google API / OAuth Keys (`AIza...`)
    - Slack Webhook URLs (`https://hooks.slack.com/services/...`)
    - Hardcoded Password / Secret Assignments (`password`, `passwd`, `secret`, `api_key`, `access_token`, `bearer`)
-5. **`If`** gates downstream alerting strictly on `status === "FAILED"`.
-6. **`Code in JavaScript`** queries the Groq API (`llama3-8b-8192`) to generate a concise risk summary and remediation snippet.
-7. **`Create Security Issue`** opens a GitHub Issue (`🚨 [SECURITY] Hardcoded Secret Leak Detected`) containing the file, rule violation, author, and AI remediation guidance.
-8. **`Send a text message`** dispatches a formatted Telegram alert with inline keyboard buttons linking directly to the commit and newly created GitHub Issue.
+5. 🔀 **`If`** gates downstream alerting strictly on `status === "FAILED"`.
+6. 🧠 **`Code in JavaScript`** queries the Groq API (`llama3-8b-8192`) to generate a concise risk summary and remediation snippet.
+7. 🐞 **`Create Security Issue`** opens a GitHub Issue (`🚨 [SECURITY] Hardcoded Secret Leak Detected`) containing the file, rule violation, author, and AI remediation guidance.
+8. 📲 **`Send a text message`** dispatches a formatted Telegram alert with inline keyboard buttons linking directly to the commit and newly created GitHub Issue.
 
 > [!IMPORTANT]
 > `n8n/secret-leak-detector.json` is sanitized for public source control. After importing it into your n8n instance, replace the placeholders below before activating the workflow.
@@ -208,7 +208,7 @@ The exported workflow implements an 8-node incident response pipeline:
 
 ---
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 devsecops-security-gateway/
@@ -235,9 +235,9 @@ devsecops-security-gateway/
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
-### Run Locally
+### 💻 Run Locally
 
 Prerequisites: **Node.js 20+** and **npm**.
 
@@ -259,7 +259,7 @@ npx jest --coverage
 node server_auth.js
 ```
 
-### Run with Docker
+### 🐳 Run with Docker
 
 ```bash
 # Build the hardened Alpine production image
@@ -271,7 +271,7 @@ docker run --rm -p 3000:3000 devsecops-security-gateway:latest
 
 ---
 
-## Test Coverage Report
+## 📊 Test Coverage Report
 
 Verified output from `npx jest --coverage` (**1 test suite, 6/6 tests passing**):
 
@@ -283,14 +283,14 @@ Verified output from `npx jest --coverage` (**1 test suite, 6/6 tests passing**)
 
 ---
 
-## Security Testing Notice
+## 🧪 Security Testing Notice
 
 > [!NOTE]
 > The dummy credential strings present in `config.js`, `database.js`, `security_test.js`, and the bottom test-fixture section of `server_auth.js` are **intentional synthetic fixtures** created exclusively to verify and demonstrate the `n8n` secret-leak detection workflow. **No real API keys, tokens, passwords, or private credentials exist anywhere in this repository.**
 
 ---
 
-## Author & License
+## 👨‍💻 Author & License
 
 - **Author:** Amru Khatib — [https://github.com/amro-khateb](https://github.com/amro-khateb)
 - **License:** Licensed under the **ISC License**.
